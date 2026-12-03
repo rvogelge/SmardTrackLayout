@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# SmardTrackLayout - model railway track layout editor
+# SmartTrackLayout - model railway track layout editor
 # Copyright (C) 2026 Rolf Vogelgesang
 #
 # This program is free software: you can redistribute it and/or modify it under the terms of
@@ -8,11 +8,11 @@
 # WITHOUT ANY WARRANTY; see the GNU General Public License for details (file LICENSE).
 #
 # SPDX-License-Identifier: GPL-3.0-or-later
-# Builds dist/SmardTrackLayout.app (universal: Apple silicon + Intel) and a zip of it.
+# Builds dist/SmartTrackLayout.app (universal: Apple silicon + Intel) and a zip of it.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-NAME=SmardTrackLayout
+NAME=SmartTrackLayout
 APP="dist/$NAME.app"
 BUILD=build/macos
 VERSION=$(sed -nE 's/.*"version": *"([^"]+)".*/\1/p' package.json)
@@ -40,6 +40,7 @@ cat > "$APP/Contents/Info.plist" <<EOF
 <plist version="1.0"><dict>
   <key>CFBundleName</key><string>$NAME</string>
   <key>CFBundleDisplayName</key><string>$NAME</string>
+  <!-- bundle id keeps the old project name, so existing settings and autosave survive -->
   <key>CFBundleIdentifier</key><string>com.github.rvogelge.smardtracklayout</string>
   <key>CFBundleExecutable</key><string>$NAME</string>
   <key>CFBundlePackageType</key><string>APPL</string>

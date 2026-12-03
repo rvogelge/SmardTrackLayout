@@ -1,4 +1,4 @@
-// SmardTrackLayout - model railway track layout editor
+// SmartTrackLayout - model railway track layout editor
 // Copyright (C) 2026 Rolf Vogelgesang
 //
 // This program is free software: you can redistribute it and/or modify it under the terms of
@@ -8,7 +8,7 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-// SmardTrackLayout for macOS — a native shell around the web editor.
+// SmartTrackLayout for macOS — a native shell around the web editor.
 // The editor's /api requests are answered in-process by a WKURLSchemeHandler,
 // so the app works standalone (no server, no Node). Library files are fetched
 // from SourceForge on demand and cached; layouts are stored as JSON files.
@@ -16,7 +16,7 @@ import Cocoa
 import WebKit
 import UniformTypeIdentifiers
 
-let appName = "SmardTrackLayout"
+let appName = "SmartTrackLayout"
 let sfParams = "https://sourceforge.net/p/xtrkcad-fork/xtrkcad/ci/default/tree/app/lib/params"
 let scheme = "stl"
 
@@ -336,7 +336,7 @@ final class EditorWindowController: NSWindowController, WKUIDelegate, WKScriptMe
         webView.uiDelegate = self
         webView.navigationDelegate = self
         if #available(macOS 13.3, *) { webView.isInspectable = true }
-        // mirror the page title ("• Layout name — SmardTrackLayout") in the window title
+        // mirror the page title ("• Layout name — SmartTrackLayout") in the window title
         titleObservation = webView.observe(\.title, options: [.new]) { [weak win] wv, _ in
             if let t = wv.title, !t.isEmpty { win?.title = t }
         }
@@ -614,7 +614,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         let text = """
         Model railway track layout editor.
         © 2026 Rolf Vogelgesang. Free software under the GNU General Public License v3 or later; \
-        it comes with ABSOLUTELY NO WARRANTY. Source: github.com/rvogelge/SmardTrackLayout
+        it comes with ABSOLUTELY NO WARRANTY. Source: github.com/rvogelge/SmartTrackLayout
 
         Track geometry: XTrackCAD parameter libraries, © the XTrackCAD developers and contributors, \
         licensed under the GNU General Public License v2 or later. Source: sourceforge.net/p/xtrkcad-fork

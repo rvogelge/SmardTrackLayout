@@ -1,4 +1,4 @@
-// SmardTrackLayout - model railway track layout editor
+// SmartTrackLayout - model railway track layout editor
 // Copyright (C) 2026 Rolf Vogelgesang
 //
 // This program is free software: you can redistribute it and/or modify it under the terms of
@@ -8,7 +8,7 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-// SmardTrackLayout server: serves the editor, proxies + caches XTrackCAD
+// SmartTrackLayout server: serves the editor, proxies + caches XTrackCAD
 // parameter files from SourceForge, and stores layouts on disk.
 import http from 'node:http';
 import fs from 'node:fs/promises';
@@ -177,4 +177,4 @@ const server = http.createServer(async (req, res) => {
 });
 
 await loadLibraryList();
-server.listen(PORT, () => console.log(`SmardTrackLayout listening on :${PORT}`));
+server.listen(PORT, () => console.log(`SmartTrackLayout listening on :${PORT}`));

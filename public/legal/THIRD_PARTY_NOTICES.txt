@@ -1,10 +1,10 @@
-SmardTrackLayout - Third-party notices
+SmartTrackLayout - Third-party notices
 =====================================
 
 Track geometry: XTrackCAD parameter libraries
 ---------------------------------------------
 
-The track pieces in SmardTrackLayout (shapes, end points and part numbers)
+The track pieces in SmartTrackLayout (shapes, end points and part numbers)
 come from the parameter libraries (.xtp files) of the XTrackCAD project:
 
     XTrackCAD - Model Railroad CAD
@@ -33,12 +33,12 @@ The complete, editable source of these files is the files themselves.
 They can also be obtained from the XTrackCAD source repository linked
 above.
 
-All other libraries are not included. SmardTrackLayout downloads them on
+All other libraries are not included. SmartTrackLayout downloads them on
 request from the XTrackCAD repository on SourceForge and keeps a local
 cache. Files that are not UTF-8 are converted to UTF-8 for display. Their
 content is otherwise not changed.
 
-SmardTrackLayout reads the parameter files as data with its own parser.
+SmartTrackLayout reads the parameter files as data with its own parser.
 It does not contain XTrackCAD program code.
 
 Trademarks
@@ -48,5 +48,5 @@ Manufacturer and product names, such as Märklin, C-Gleis, K-Gleis,
 M-Gleis, Roco, Piko, Peco, Fleischmann, Tillig, Trix and Kato, and their
 article numbers, are trademarks or designations of their respective
 owners. They are used only to identify the track pieces they describe.
-SmardTrackLayout is not affiliated with or endorsed by any of these
+SmartTrackLayout is not affiliated with or endorsed by any of these
 manufacturers or by the XTrackCAD project.

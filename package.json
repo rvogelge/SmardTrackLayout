@@ -1,5 +1,5 @@
 {
-  "name": "smardtracklayout",
+  "name": "smarttracklayout",
   "version": "0.1.0",
   "description": "Web-based model railway track layout editor using the XTrackCAD parameter libraries",
   "type": "module",
@@ -14,6 +14,6 @@
   "author": "Rolf Vogelgesang",
   "repository": {
     "type": "git",
-    "url": "https://github.com/rvogelge/SmardTrackLayout.git"
+    "url": "https://github.com/rvogelge/SmartTrackLayout.git"
   }
 }

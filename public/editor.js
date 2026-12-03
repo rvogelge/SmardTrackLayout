@@ -1,4 +1,4 @@
-// SmardTrackLayout - model railway track layout editor
+// SmartTrackLayout - model railway track layout editor
 // Copyright (C) 2026 Rolf Vogelgesang
 //
 // This program is free software: you can redistribute it and/or modify it under the terms of
@@ -467,7 +467,7 @@ function updateStatus() {
   } else if (S.gapEnd) hint = tr('gap.hint');
   else if (!S.active && S.parts.length) hint = tr('hint.pickEnd');
   $('#stHint').textContent = hint;
-  document.title = `${S.dirty ? '• ' : ''}${$('#layoutName').value || tr('untitled')} — SmardTrackLayout`;
+  document.title = `${S.dirty ? '• ' : ''}${$('#layoutName').value || tr('untitled')} — SmartTrackLayout`;
   renderProps();
   renderLayers();
   scheduleAutosave();
@@ -1293,6 +1293,7 @@ function fitView() {
 
 // ---------------------------------------------------------------- clipboard (copy / cut / paste / duplicate)
 // Kept in memory and in localStorage, so it also works between tabs/windows of the editor.
+const CLIP_FORMATS = ['smarttracklayout-clipboard', 'smardtracklayout-clipboard']; // second: old project name
 let pasteCount = 0, copyMouse = null;
 svg.addEventListener('pointerleave', () => { if (S.mouse) S.mouse.inside = false; });
 
@@ -1300,7 +1301,7 @@ function clipData(items) {
   const ids = new Set(items.map((it) => it.id));
   for (const d of S.shapes) if (d.ref && ids.has(d.ref.shape)) ids.add(d.id); // linked dimensions come along
   return {
-    format: 'smardtracklayout-clipboard', version: 1,
+    format: 'smarttracklayout-clipboard', version: 1,
     parts: S.parts.filter((p) => ids.has(p.id)).map(({ id, lib, title, x, y, rot, layer }) => ({ id, lib, title, x, y, rot, layer })),
     shapes: clone(S.shapes.filter((x) => ids.has(x.id))),
   };
@@ -1319,7 +1320,7 @@ function readClip() {
   let text = null;
   try { text = localStorage.getItem('stl.clip'); } catch { /* ignore */ }
   text = text || S.clip;
-  try { const d = JSON.parse(text); return d?.format === 'smardtracklayout-clipboard' ? d : null; } catch { return null; }
+  try { const d = JSON.parse(text); return CLIP_FORMATS.includes(d?.format) ? d : null; } catch { return null; }
 }
 const hasClip = () => !!readClip();
 
@@ -1357,7 +1358,7 @@ document.addEventListener('cut', (ev) => { if (!editingText() && cutSelection())
 document.addEventListener('paste', (ev) => {
   if (editingText()) return;
   let data = null;
-  try { const d = JSON.parse(ev.clipboardData?.getData('text/plain') || ''); if (d?.format === 'smardtracklayout-clipboard') data = d; } catch { /* not ours */ }
+  try { const d = JSON.parse(ev.clipboardData?.getData('text/plain') || ''); if (CLIP_FORMATS.includes(d?.format)) data = d; } catch { /* not ours */ }
   if (data || hasClip()) { ev.preventDefault(); pasteClip(data ? { data } : {}); }
 });
 
@@ -1552,7 +1553,7 @@ const layoutName = () => $('#layoutName').value.trim() || tr('untitled');
 function layoutDoc() {
   const r = (v) => +v.toFixed(5);
   return {
-    format: 'smardtracklayout', version: 4, name: layoutName(), units: 'inch',
+    format: 'smarttracklayout', version: 4, name: layoutName(), units: 'inch',
     libraries: [...new Set(S.parts.map((p) => p.lib))],
     layers: S.layers.map(({ id, name, visible, locked }) => ({ id, name, visible: visible !== false, locked: !!locked })),
     activeLayer: S.curLayer,
@@ -1562,7 +1563,7 @@ function layoutDoc() {
 }
 
 async function loadDoc(doc, { keepView = false } = {}) {
-  if (!doc || !Array.isArray(doc.parts)) throw new Error('not a SmardTrackLayout file');
+  if (!doc || !Array.isArray(doc.parts)) throw new Error('not a SmartTrackLayout file');
   const libs = [...new Set(doc.parts.map((p) => p.lib))];
   const failed = [];
   await Promise.all(libs.map((f) => loadLib(f).catch(() => failed.push(f))));
@@ -1605,7 +1606,7 @@ function scheduleAutosave() {
 // Files. "Save" writes back to the file the layout came from (macOS app, or Chrome/Edge via the
 // File System Access API); "Save as…" picks a new file, whose name becomes the layout name.
 const baseName = (f) => String(f).split(/[\\/]/).pop().replace(/\.json$/i, '').replace(/\.stl$/i, '');
-const FILE_TYPES = [{ description: 'SmardTrackLayout layout', accept: { 'application/json': ['.json'] } }];
+const FILE_TYPES = [{ description: 'SmartTrackLayout layout', accept: { 'application/json': ['.json'] } }];
 let fileHandle = null;   // browser: handle of the current file (when supported)
 let hasFile = false;     // a current file exists (browser handle, file known to the macOS app, or a downloaded name)
 // The file link survives reloads/restarts together with the autosave: the browser keeps the handle in
@@ -2055,7 +2056,7 @@ const startIn = () => fileHandle || dataDir || 'documents';
 
 function idb(mode, fn) {
   return new Promise((resolve, reject) => {
-    const open = indexedDB.open('smardtracklayout', 1);
+    const open = indexedDB.open('smardtracklayout', 1);   // old project name, kept so the stored folder survives
     open.onupgradeneeded = () => open.result.createObjectStore('kv');
     open.onerror = () => reject(open.error);
     open.onsuccess = () => {
@@ -2110,7 +2111,7 @@ async function renderBuildInfo() {
   const b = buildInfo || {};
   const date = b.date ? new Date(b.date).toLocaleString(currentLang(), { dateStyle: 'long', timeStyle: 'short' }) : '–';
   const commit = b.commit
-    ? `<a href="https://github.com/rvogelge/SmardTrackLayout/commit/${esc(b.commitFull || b.commit)}" target="_blank" rel="noopener"><code>${esc(b.commit)}</code></a>${b.dirty ? ' · ' + esc(tr('set.modified')) : ''}`
+    ? `<a href="https://github.com/rvogelge/SmartTrackLayout/commit/${esc(b.commitFull || b.commit)}" target="_blank" rel="noopener"><code>${esc(b.commit)}</code></a>${b.dirty ? ' · ' + esc(tr('set.modified')) : ''}`
     : esc(tr('set.unknown'));
   $('#buildInfo').innerHTML = `<dt>${esc(tr('set.version'))}</dt><dd>${esc(b.version || '–')}</dd>`
     + `<dt>${esc(tr('set.commit'))}</dt><dd>${commit}</dd><dt>${esc(tr('set.date'))}</dt><dd>${esc(date)}</dd>`;

@@ -1,4 +1,4 @@
-SmardTrackLayout
+SmartTrackLayout
 ================
 
 Model railway track layout editor.
@@ -15,7 +15,7 @@ or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License
 for more details. The full text is in the file GPL-3.0.txt (LICENSE in the
 source repository).
 
-Source code: https://github.com/rvogelge/SmardTrackLayout
+Source code: https://github.com/rvogelge/SmartTrackLayout
 
 Third-party components: the track geometry comes from the XTrackCAD
 parameter libraries, licensed under the GNU GPL v2 or later. See

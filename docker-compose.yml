@@ -1,8 +1,8 @@
 services:
-  smardtracklayout:
+  smarttracklayout:
     build: .
-    image: smardtracklayout:latest
-    container_name: smardtracklayout
+    image: smarttracklayout:latest
+    container_name: smarttracklayout
     restart: unless-stopped
     ports:
       - "8080:8080"

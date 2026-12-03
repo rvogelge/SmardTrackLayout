@@ -1,4 +1,4 @@
-// SmardTrackLayout - model railway track layout editor
+// SmartTrackLayout - model railway track layout editor
 // Copyright (C) 2026 Rolf Vogelgesang
 //
 // This program is free software: you can redistribute it and/or modify it under the terms of

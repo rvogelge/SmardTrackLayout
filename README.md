@@ -1,4 +1,4 @@
-# SmardTrackLayout
+# SmartTrackLayout
 
 A browser-based model railway track layout editor built on the
 [XTrackCAD](https://sourceforge.net/p/xtrkcad-fork/xtrkcad/) parameter libraries (`.xtp` files) from SourceForge.
@@ -33,14 +33,14 @@ The app runs at `http://docker.host:8080/`. Saved layouts and cached library fil
 ## macOS desktop app
 
 ```sh
-./macos/build.sh        # → dist/SmardTrackLayout.app (+ zip); universal, macOS 13+
+./macos/build.sh        # → dist/SmartTrackLayout.app (+ zip); universal, macOS 13+
 ```
 
 The macOS app is a native Swift/WebKit shell around the same editor. It doesn't need a server or Node: a `WKURLSchemeHandler` answers the editor's `/api` calls inside the app.
 - File ▸ Save (⌘S), Save As… (⇧⌘S) and Open… (⌘O) use the normal macOS file dialogs, starting in the data folder from Settings (default: Documents). The menus follow the language chosen in Settings. Your current work is autosaved between sessions.
 - Library files are fetched from SourceForge and cached next to the layouts. The Märklin C-track files work offline.
 - The usual shortcuts work: ⌘N/O/S, ⌘Z/⇧⌘Z, ⌘0 fit, ⌘L labels.
-- `STL_SELFTEST=1 dist/SmardTrackLayout.app/Contents/MacOS/SmardTrackLayout` runs a scripted smoke test and prints the result.
+- `STL_SELFTEST=1 dist/SmartTrackLayout.app/Contents/MacOS/SmartTrackLayout` runs a scripted smoke test and prints the result.
 
 The app is ad-hoc signed. On another Mac, Gatekeeper blocks it the first time; right-click ▸ Open to allow it.
 
@@ -53,7 +53,7 @@ The app is ad-hoc signed. On another Mac, Gatekeeper blocks it the first time; r
 
 ## License
 
-SmardTrackLayout is free software: you can redistribute it and/or modify it under the terms of the
+SmartTrackLayout is free software: you can redistribute it and/or modify it under the terms of the
 **GNU General Public License v3.0 or later**. See [LICENSE](LICENSE).
 Copyright © 2026 Rolf Vogelgesang. It comes with no warranty.
 
